@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A_k=\\{a_1<\\cdots<a_k\\}$ be any nonempty finite set of integers.",
+      "id": "integer-seed",
+      "lean_fragment": "∀ (a : ℕ → ℤ), StrictMono a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $n\\ge k$，令 $a_{n+1}$",
+      "id": "start-after-seed",
+      "lean_fragment": "(∃ k : ℕ, ∀ n : ℕ, k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a_{n+1}$ be the least integer $x>a_n$ such that for every $1\\le i,j\\le n$ we have $x\\ne a_i+a_j$.",
+      "id": "least-admissible-integer",
+      "lean_fragment": "IsLeast {x : ℤ | a n < x ∧\n      (∀ i j : ℕ, i ≤ n → j ≤ n → x ≠ a i + a j)} (a (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对所有 $1\\le i,j\\le n$，都有 $x\\ne a_i+a_j$。",
+      "id": "pair-index-range",
+      "lean_fragment": "(∀ i j : ℕ, i ≤ n → j ≤ n → x ≠ a i + a j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The seed itself may contain a sum of two of its elements.",
+      "id": "unrestricted-prefix",
+      "lean_fragment": "(∃ k : ℕ, ∀ n : ℕ, k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "相邻差 $d_m=a_{m+1}-a_m$ 是否总是最终周期的？",
+      "id": "consecutive-gaps",
+      "lean_fragment": "a (m + p + 1) - a (m + p) = a (m + 1) - a m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such seed, must there exist integers $M\\ge1$ and $p\\ge1$ such that for every $m\\ge M$ we have $d_{m+p}=d_m$?",
+      "id": "eventual-period-quantifiers",
+      "lean_fragment": "∃ M p : ℕ, 0 < p ∧ ∀ m : ℕ, M ≤ m →\n    a (m + p + 1) - a (m + p) = a (m + 1) - a m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d575c22012257195dc78ba15315e2183d15a3170",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the integer-seed question with an exact least-choice rule, permits equal summands, and expresses eventual periodicity using a positive period and a cutoff that may depend on the seed. Li’s positive seed also gives a counterexample in the integer domain.",
+      "credit": "Erdős and Graham recorded the question in 1980 and attributed it to Leonard Eugene Dickson. Zhiheng Li, with assistance from GPT-5.6 Sol, later gave a 21-element positive-integer counterexample and formalized its verification in Lean.",
+      "motivation": "A finite integer seed determines an infinite sequence by repeatedly taking the least larger integer that avoids all pair sums of previous terms. The question asks whether this local rule forces the consecutive gaps to repeat from some point onward.",
+      "statement": "Let $A_k=\\{a_1<\\cdots<a_k\\}$ be any nonempty finite set of integers. For each $n\\ge k$, let $a_{n+1}$ be the least integer $x>a_n$ such that for every $1\\le i,j\\le n$ we have $x\\ne a_i+a_j$.\n\nMust the consecutive gaps $d_m=a_{m+1}-a_m$ be eventually periodic? In other words, for every such seed, must there exist integers $M\\ge1$ and $p\\ge1$ such that for every $m\\ge M$ we have $d_{m+p}=d_m$?",
+      "title": "Eventual periodicity of gaps in Dickson’s greedy pair-sum-avoiding sequences"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确了整数初始集、允许相同加数的最小选择规则，以及可以依初始集而定的周期起点和正周期。Li 的正整数初始集同时给出整数范围内的反例。",
+      "credit": "埃尔德什和格雷厄姆于 1980 年记载了这道题，并归功于伦纳德·尤金·狄克森。后来 Zhiheng Li 在 GPT-5.6 Sol 协助下给出一个含 21 项的正整数初始集，并用 Lean 形式化验证这个反例。",
+      "motivation": "从一个有限整数初始集出发，每一步选取避开此前所有二元和的最小较大整数。狄克森问，这条逐步规则是否必然让相邻差从某一项起按固定顺序重复一段差值。",
+      "statement": "任取非空有限整数集 $A_k=\\{a_1<\\cdots<a_k\\}$。对每个 $n\\ge k$，令 $a_{n+1}$ 为满足下述条件的最小整数 $x>a_n$。对所有 $1\\le i,j\\le n$，都有 $x\\ne a_i+a_j$。\n\n相邻差 $d_m=a_{m+1}-a_m$ 是否总是最终周期的？也就是说，是否对每个这样的初始集，都存在整数 $M\\ge1$ 和 $p\\ge1$，使得对所有 $m\\ge M$ 都有 $d_{m+p}=d_m$？",
+      "title": "狄克森贪心避二元和数列的相邻差是否最终周期"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-210148-CBD7-DicksonGreedyPairSumAvoidingGapsAreEventuallyPeriodic",
+  "review_scope": {
+    "boundary_cases": "k=0 对应单元素种子，n=k 要执行首次扩展，i=j 和 i=n 或 j=n 允许。M=0 对应一基起点 1，p=0 排除。初始元素允许为零或负。",
+    "correspondence": {
+      "conclusion": "对每一条符合前提的数列，存在一个尾部起点和一个正周期，使任意尾部下标的差与平移一个周期后的差相等。取冻结命题的否定作为反例的验证方向。",
+      "correspondence": "将原书的一基下标 n、i、j、m 及起点 M 各减一；种子末项下标为种子项数减一，周期 p 数值相同。由种子递推可得 Lean 数列。从 Lean 数列取见证下标前缀，再由最小元唯一性逐项恢复同一扩展。中英题面与假设的原串分别和同版管理字段完全一致，KaTeX 0.19.1 渲染每种语言 11 处题面公式及 1 处假设公式，两种语言的公式及 MathML 逐式一致。",
+      "definitions": "种子由严格递增整数数列的非空有限前缀给出。每一步候选是大于当前项且不等于任何已选二元和的整数。IsLeast 同时表达候选的合格性和最小性。相邻差是后项减前项。",
+      "hypotheses": "对所有严格递增的整数值数列，若存在一个固定下标，此后每一步都按贪心规则扩展，则要求其具有最终周期的相邻差。两个加数可以取同一项，种子内部可以有和式。",
+      "reviewer": "site-review-dlTRTM0AfnsyQS-o1RPMywGcUAFceIFqPlPWod7IGR0",
+      "scope": "原书范围为整数，Bloom 第 341 题为正整数。Li 定理 1.1 和固定 Lean 见证给出一个正整数反例，足以否证两个全称版本。Green 第 7 题的正文另问 Ulam 数列，相关评论不改变本题范围。",
+      "source_statement": "Erdős 与 Graham 1980 年《Old and New Problems and Results in Combinatorial Number Theory》印刷第 53 页的狄克森段，UCSD 扫描第 49 页，问任意有限整数种子的贪心扩展相邻差是否最终周期。原句先写 “Given a set of integers” 并问 “Is it true that the sequence of differences … is eventually periodic?”。印刷第 110 页的 Dic (34) 给出早期文献线索，原问的首次提出年份仍待直接史料确认。"
+    },
+    "dependencies": "冻结目标仅导入 Mathlib。固定 plby 见证另导入 ErdosProblems.Erdos341.Proof 及其 Shield 模块。证明移植还需要保序保加的自然数嵌入及相邻差无截断的推导。本站目标准入和证明验收各按题仓固定修订的正式结果确认。",
+    "domains": "成员和候选均为 ℤ，下标、尾部起点和周期均用 ℕ。正整数见证嵌入 ℤ 后，任何高于当前正整数值的整数候选仍是某个自然数的像。",
+    "nonvacuity": "对每个种子和每次扩展，有限前缀只有有限多个和，而严格高于当前整数项的候选无穷多。整数有下界的非空候选集存在唯一最小元，故每个种子都确实定义唯一无限扩展。",
+    "preparer": "site-publication-d575c22012257195dc78ba15315e2183d15a3170",
+    "reviewer": "site-review-dlTRTM0AfnsyQS-o1RPMywGcUAFceIFqPlPWod7IGR0",
+    "source_sha256": "c4ad1235f8c5376f31b14f8df516a2f83f5878827c26550b41a73b60b3bb2110",
+    "target_digest": "62d56177f77d1bbb7e8aeb0553fa3c058312de784314169077c0de311948467e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leonard Eugene Dickson"
+    ],
+    "locator": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, printed page 53, the paragraph beginning “The following old problem of Dickson”.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham record and attribute the question to Leonard Eugene Dickson. Zhiheng Li, with assistance from GPT-5.6 Sol, gives a 21-element positive-integer seed with nonperiodic consecutive gaps and proves the construction in Lean. The same seed disproves the assertion for arbitrary integer seeds.",
+    "revision": "d575c22012257195dc78ba15315e2183d15a3170",
+    "sha256": "c4ad1235f8c5376f31b14f8df516a2f83f5878827c26550b41a73b60b3bb2110"
+  },
+  "source_digest": "c4ad1235f8c5376f31b14f8df516a2f83f5878827c26550b41a73b60b3bb2110",
+  "sources": {
+    "README.md": {
+      "sha256": "c4ad1235f8c5376f31b14f8df516a2f83f5878827c26550b41a73b60b3bb2110"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (a : ℕ → ℤ), StrictMono a →\n  (∃ k : ℕ, ∀ n : ℕ, k ≤ n →\n    IsLeast {x : ℤ | a n < x ∧\n      (∀ i j : ℕ, i ≤ n → j ≤ n → x ≠ a i + a j)} (a (n + 1))) →\n  ∃ M p : ℕ, 0 < p ∧ ∀ m : ℕ, M ≤ m →\n    a (m + p + 1) - a (m + p) = a (m + 1) - a m\n)\n",
+    "state": "preparing",
+    "target_digest": "62d56177f77d1bbb7e8aeb0553fa3c058312de784314169077c0de311948467e"
+  },
+  "target_id": "proposition"
+}

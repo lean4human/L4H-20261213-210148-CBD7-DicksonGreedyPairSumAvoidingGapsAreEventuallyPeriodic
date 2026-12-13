@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "62d56177f77d1bbb7e8aeb0553fa3c058312de784314169077c0de311948467e",
       "source": {
-        "revision": "da476ba189199647badce53cbaf99da78469baf8",
+        "revision": "d575c22012257195dc78ba15315e2183d15a3170",
         "path": "README.md",
-        "sha256": "c7f9b23042c06a84627b2e61f560187b7c9c6c199b8fe9649e1212f767aa29e6",
+        "sha256": "c4ad1235f8c5376f31b14f8df516a2f83f5878827c26550b41a73b60b3bb2110",
         "authors": [
           "Leonard Eugene Dickson"
         ],

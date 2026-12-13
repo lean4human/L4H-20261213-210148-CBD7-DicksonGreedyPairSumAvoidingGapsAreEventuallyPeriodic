@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-210148-CBD7-DicksonGreedyPairSumAvoidingGapsAreEventuallyPeriodic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "62d56177f77d1bbb7e8aeb0553fa3c058312de784314169077c0de311948467e",
+      "source": {
+        "revision": "da476ba189199647badce53cbaf99da78469baf8",
+        "path": "README.md",
+        "sha256": "c7f9b23042c06a84627b2e61f560187b7c9c6c199b8fe9649e1212f767aa29e6",
+        "authors": [
+          "Leonard Eugene Dickson"
+        ],
+        "locator": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory, printed page 53, the paragraph beginning “The following old problem of Dickson”.",
+        "prior_credit": "Erdős and Graham record and attribute the question to Leonard Eugene Dickson. Zhiheng Li, with assistance from GPT-5.6 Sol, gives a 21-element positive-integer seed with nonperiodic consecutive gaps and proves the construction in Lean. The same seed disproves the assertion for arbitrary integer seeds."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A_k=\\{a_1<\\cdots<a_k\\}$ be any nonempty finite set of integers. For each $n\\ge k$, let $a_{n+1}$ be the least integer $x>a_n$ such that for every $1\\le i,j\\le n$ we have $x\\ne a_i+a_j$.\n\nMust the consecutive gaps $d_m=a_{m+1}-a_m$ be eventually periodic? In other words, for every such seed, must there exist integers $M\\ge1$ and $p\\ge1$ such that for every $m\\ge M$ we have $d_{m+p}=d_m$?",
+          "title": "Eventual periodicity of gaps in Dickson’s greedy pair-sum-avoiding sequences",
+          "value": "The formal statement specifies exactly which sums the greedy rule forbids and what counts as a period of the gaps. It allows a counterexample to be checked against the question for all finite integer seeds."
+        },
+        "zh": {
+          "statement": "任取非空有限整数集 $A_k=\\{a_1<\\cdots<a_k\\}$。对每个 $n\\ge k$，令 $a_{n+1}$ 为满足下述条件的最小整数 $x>a_n$。对所有 $1\\le i,j\\le n$，都有 $x\\ne a_i+a_j$。\n\n相邻差 $d_m=a_{m+1}-a_m$ 是否总是最终周期的？也就是说，是否对每个这样的初始集，都存在整数 $M\\ge1$ 和 $p\\ge1$，使得对所有 $m\\ge M$ 都有 $d_{m+p}=d_m$？",
+          "title": "狄克森贪心避二元和数列的相邻差是否最终周期",
+          "value": "形式化题面明确了贪心规则排除的和以及相邻差的周期条件，可据此核验一个反例是否足以否证针对所有有限整数初始集的命题。"
+        }
+      }
+    }
+  }
 }

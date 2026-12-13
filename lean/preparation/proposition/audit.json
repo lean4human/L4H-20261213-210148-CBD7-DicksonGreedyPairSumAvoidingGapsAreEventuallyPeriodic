@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的 k=0 表示种子仅含 a 0。空种子在原式中没有可供比较的最后一项，本目标题面明确要求种子非空。",
+      "clause": "integer-seed",
+      "conclusion": "这一子句给出全称周期性命题的对象。某一个合法种子若产生不最终周期的差分，即足以否定该全称命题。",
+      "definitions": "StrictMono 要求数列按下标严格递增，因而种子中的整数互异，整个前缀是该集合唯一的升序枚举。",
+      "dependencies": "这里只使用自然数下标、整数全序和 Mathlib 的 StrictMono。正性和数列的任何增长速度界都没有出现在前提中。",
+      "hypotheses": "题面与 Lean 都只要求种子为有序列举的有限整数集合。整数值域允许负数和零，预先给定的种子无和式限制。",
+      "nonvacuity": "任意给定的非空有限整数集合皆可升序列出。每一步只排除有限多个和，所以总能找到更大的最小合格整数并继续。",
+      "quantifiers": "最外层遍历所有自然数下标的整数数列。取下一条中的 k 后，零基下标 0 至 k 共 k+1 项对应任意一个非空有限种子。",
+      "scope_and_credit": "Erdős 与 Graham 1980 年原书印刷第 53 页明写 set of integers。Bloom 的第 341 题采用正整数，是原书范围的子类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非严格不等式纳入 n=k 对应的第一次扩展。种子只有一项时 k=0，从 a 0 出发的第一步也必须满足规则。",
+      "clause": "start-after-seed",
+      "conclusion": "末项下标为 k 时，a (k+1) 是首个由规则选出的条目。给出一份整条尾部都遵守规则的序列即可作为该前提的见证。",
+      "definitions": "书和题面的 k 计种子项数，Lean 的 k 则是种子末项下标。把一基的下标 n 和种子大小各减一得到 Lean 的关系。",
+      "dependencies": "起点由种子的最后一个下标给定。不存在要求在所有下标或在种子开始前也能应用该规则的隐含条件。",
+      "hypotheses": "只要求从种子末项出发的每一步符合贪心条件。前缀内部由严格递增性约束，可以任意指定其成员。",
+      "nonvacuity": "每个种子都可从它的末项开始迭代唯一的最小选择，构成整个无限尾部。存在量词有实际下标见证。",
+      "quantifiers": "对给定数列存在一个固定的 k，随后对每个自然数 n 检查 k ≤ n 时的步骤。随 n 变化的是已选前缀，起点保持固定。",
+      "scope_and_credit": "原书从 n≥k 定义后续项。Li 的固定种子以 97 为最后一项，声明 least_next_rule_after_fixed_seed 从其枚举下标起给出规则。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当前项 a n 因为严格不等式被排除。若整数 (a n)+1 未被和式排除，它立即成为下一项。",
+      "clause": "least-admissible-integer",
+      "conclusion": "每一步选出唯一的可用最小整数。给出一个更大且避和的整数时，还需排除所有位于当前项与该整数之间的候选。",
+      "definitions": "IsLeast 表示候选集成员且小于等于所有成员。集合谓词同时要求严格超过当前项和避开前缀中的全部二元和。",
+      "dependencies": "固定移植证明分别给出下一项不可表示和所有中间自然数必可表示。将序列嵌入整数后，严格超过当前正项的候选均是自然数的像，所以两条性质合成 IsLeast。",
+      "hypotheses": "随着 n 增大，条件检查截至当前项的全部已选元素。候选值是整数，既没有正性条件也没有固定模数条件。",
+      "nonvacuity": "候选集合由整数 (a n)+1 及以上的值去掉有限和集得到。它非空且在整数的通常次序中有唯一最小元。",
+      "quantifiers": "每个已达起点的 n 单独形成整数候选集。最小性比较该集合的所有成员，选出的 a (n+1) 也须是该集合的成员。",
+      "scope_and_credit": "本条件对应原书的 least integer exceeding a_n。Bloom 与 Li 用正整数种子时，超过当前项的每个整数候选自动为正。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取单元素种子 {1} 时，首个候选 2 必须因 1+1 被排除，接下来选择 3。两个闭区间上界都包含该唯一的已选下标。",
+      "clause": "pair-index-range",
+      "conclusion": "合格的下一项避开所有前缀和，包括两倍的前缀元素。因此选项的判定和原书 a_i+a_j 的无差异限制写法相符。",
+      "definitions": "禁用集合是前缀与自身的和集。候选只要存在一组前缀下标使两项之和等于候选，就在该步被排除。",
+      "dependencies": "取和及比较在整数中进行。对 Li 的正自然数见证，自然数到整数的嵌入保持加法且单射，故保留相等与不等条件。",
+      "hypotheses": "比较的两项必须已入列，即下标都至多为 n。假设段显式允许两下标相同，同下标也满足题面的两个上界。",
+      "nonvacuity": "重复加数会改变实际输出，单元素种子的第一次扩展就可检验这一点。任意有限前缀仍只产生有限多个禁用和。",
+      "quantifiers": "i 和 j 独立遍历前缀。自然数下标自带零下界，两个 ≤ n 上界分别包括当前项，也允许 i=j。",
+      "scope_and_credit": "原书第 53 页本段只写 i,j≤n。紧随其后的 Ulam 问题另写 i≠j，且要求唯一表示，属于同页的另一问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 Li 的种子同时含 1、2 和 3，也含 1 的两倍 2。首步从种子最大项 97 之后开始，种子内部这些等式合法。",
+      "clause": "unrestricted-prefix",
+      "conclusion": "含有内部加法等式的种子正常进入原命题的全称范围。首次扩展时它的所有种子项也正常参与生成禁用和。",
+      "definitions": "零基种子是 a 0 至 a k。候选集针对 a (n+1) 构造，递推适用时该候选已在这段种子之外。",
+      "dependencies": "对任意种子的论证使用逐步的有限前缀和集。Li 的全无限和集递推转换另用其见证各项为正这一条件。",
+      "hypotheses": "种子的规定只有非空、有限、整数与互异。自然语言专门说明种子中可以同时出现若干加数及其和。",
+      "nonvacuity": "可以直接用 {1,2,3} 作种子。3 后的 4、5、6 分别为前缀和，7 可加入，显示含内部和的前缀确能启动规则。",
+      "quantifiers": "k 描述固定种子末项的位置。规则约束从该位置进入后续的步骤，因此对任意种子内的索引没有追溯检验。",
+      "scope_and_credit": "原书把 A_k 当作已给出的整数集，Li 的定理 1.1 给出具有内部和的具体正整数种子，证实这项自由度与外部解答相容。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 时的差在题面一基下标中是 d_1。p=1 时，条件等价于从某个下标开始每对相邻差相等。",
+      "clause": "consecutive-gaps",
+      "conclusion": "结论要求差分值在尾部按下标周期性重复。严格递增性保证每个差为正，也使正自然数见证的差可以无截断地嵌入整数。",
+      "definitions": "右侧是下标 m 到 m+1 的相邻差，左侧是在整体平移 p 后所得的相邻差。两侧直接在整数中相减。",
+      "dependencies": "自然数见证满足 a(m)≤a(m+1)，所以自然数减法无截断。若整数差相等，嵌入单射就推出原自然数差相等。",
+      "hypotheses": "相邻差取自同一条严格递增的整数数列。经平移的两项仍按相邻的自然数下标取值。",
+      "nonvacuity": "种子 {1} 生成奇数数列，每个差为 2。Li 的另一种子给出任意晚处均可破坏每个候选周期的差分数列。",
+      "quantifiers": "给定差分起点和正周期后，对每个满足起点下界的 m 比较 m 处和 m+p 处的同型相邻差。",
+      "scope_and_credit": "原书问连续两项之差。Li 的引理 4.1 从差分周期推出成员资格周期，再用其构造的成员资格不周期，逆否得到差分不周期。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M=0 合乎零基写法，p=0 由 0<p 排除。尾部首个 m=M 必须满足相等，可以把有效的 M 向后移动。",
+      "clause": "eventual-period-quantifiers",
+      "conclusion": "Lean 固定肯定命题。否证时用一个合法数列满足前提并证明每个起点和每个正 p 都有某个 m≥M 违反等式。",
+      "definitions": "M 是零基尾部起点，题面的正起点等于它加一。p 是正的自然数下标位移，与一基题面的正整数周期数值相同。",
+      "dependencies": "最终周期性在冻结 Lean 中由显式 ∃ 和 ∀ 定义。固定 Formal Conjectures 版本用 atTop 表达同样的尾部结构，但其对象是正自然数数列。",
+      "hypotheses": "只对已满足贪心前提的严格递增数列提出最终周期性。M 无需和种子的末项下标建立强制顺序关系。",
+      "nonvacuity": "每个自然数起点之后都有无限多个下标，正周期集合也含 1。这些量词不会通过空尾部或恒等位移得到结论。",
+      "quantifiers": "遍历数列且满足前提后，再选该数列自己的一个 M 和一个 p。固定这两个值后，尾部所有 m 都须满足同一差分等式。",
+      "scope_and_credit": "Li 的定理 1.1 对一个正种子证明任意起点及正周期均有违反等式的下标，完整回答 Bloom 和原书的真假提问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "175dcb2d28a0ed7d41ca3e60d0e29a9f484b5533c398a53d6843f11344d2953c",
+  "repository": "lean4human/L4H-20261213-210148-CBD7-DicksonGreedyPairSumAvoidingGapsAreEventuallyPeriodic",
+  "reviewer_operation": "site-review-dlTRTM0AfnsyQS-o1RPMywGcUAFceIFqPlPWod7IGR0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1980 年版第 53 页的狄克森段是一个真假提问，给定任意非空有限整数前缀，选大于当前项且避开已有二元和的最小整数，再问相邻差是否最终周期。冻结稿完整保留这三层结构。对任意种子，有限禁值之外总有唯一最小候选，因此可用递推得到 Lean 的严格递增整数数列。反过来，从 Lean 数列的贪心起点见证取其闭前缀，两边按候选最小值唯一性逐项一致。零基改写只平移下标和起点，保留正周期及其所辖的全部差分条件。证明 Lean 命题即给出肯定答案。要给出否定答案，只需一个合法种子，使任意起点和正周期都存在违反等式的尾部下标。Li 的固定正整数见证就是这类反例。正性仅用于自然数规则向整数规则的移植和其论文的全和集论证。原书在该版保留提问，后续书面及形式化否证分别登记为 written-proof 和 prior-solution。",
+  "source_digest": "c4ad1235f8c5376f31b14f8df516a2f83f5878827c26550b41a73b60b3bb2110",
+  "target_id": "proposition"
+}
